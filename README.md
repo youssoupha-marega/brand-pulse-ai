@@ -6,8 +6,6 @@
 
 ![La pile triée : les messages mécontents remontent en haut](docs/images/pile.png)
 
-La première ouverture peut prendre quelques secondes : le petit serveur se réveille.
-
 ## Le résultat
 
 | En lisant 10 % des messages | Mécontents trouvés |
@@ -32,7 +30,9 @@ La première ouverture peut prendre quelques secondes : le petit serveur se rév
 - **Reproduire :** DVC refait seulement les étapes qui ont changé.
 - **Servir :** FastAPI, React, Docker.
 - **Surveiller :** Prometheus et Grafana, en local, avec une [alerte quand les messages changent](docs/surveillance.md).
-- **Automatiser :** GitHub Actions pour les tests et la mise en ligne.
+- **Automatiser :** GitHub Actions teste le code, l'image Docker et l'alerte de surveillance.
+
+![Le tableau Grafana : la part de mots jamais vus dépasse le seuil et l'alerte s'allume](docs/images/grafana.png)
 
 Pour l'installer, suivez [Relancer chez soi](docs/relancer.md). Le code de 2023 est gardé dans [`version-2023/`](version-2023).
 
