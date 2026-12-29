@@ -8,6 +8,12 @@
 
 La première ouverture peut prendre quelques secondes : le petit serveur se réveille.
 
+## Le problème et la solution
+
+- **Le problème :** Une équipe reçoit plus de messages qu'elle ne peut en lire. Les clients mécontents se perdent dans la pile.
+- **La solution :** L'outil place les messages les plus mécontents en haut et surligne les mots qui comptent.
+- **Le résultat :** En lisant 10 % des messages, on trouve 46 % des mécontents, contre 25 % avec ma version de 2023.
+
 ## La démo en 45 secondes
 
 <a href="https://brand-pulse-ai-3e53353602cd.herokuapp.com/guide/videos/demo.mp4"><img src="docs/images/video.png" width="270" alt="Voir la vidéo : 32 mécontents trouvés sur 69 avec le nouveau modèle"></a>
