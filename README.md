@@ -1,0 +1,43 @@
+# Brand Pulse
+
+**Trouvez les clients mécontents sans tout lire.** Une équipe reçoit 1 228 messages et a le temps d'en lire 123. L'outil met les plus mécontents en haut de la pile et surligne les mots qui comptent.
+
+**[Ouvrir le site](@@SITE@@)** · [Documentation](@@SITE@@guide/) · [Essayer l'API](@@SITE@@api/docs)
+
+[![La pile triée : les messages mécontents remontent en haut](docs/images/pile.png)](@@SITE@@)
+
+La première ouverture peut prendre quelques secondes : le petit serveur se réveille.
+
+## Le résultat
+
+| En lisant 10 % des messages | Mécontents trouvés |
+|---|---|
+| Au hasard | 10 % |
+| Ma version de 2023 | 25 % |
+| **Cette version** | **46 %** |
+
+- Mesuré sur 1 228 messages jamais vus, avec des [règles écrites avant](docs/protocole.md), modification comprise.
+- Seulement 69 messages du test sont négatifs. Le vrai gain sur 2023 se situe probablement entre 8 et 34 points.
+- Plus de la moitié des mécontents restent manqués. [Toutes les limites](docs/resultats.md#les-limites)
+
+## Côté produit
+
+- **Pour qui :** une équipe de service à la clientèle ou de marketing, qui a plus de messages que de temps.
+- **Le choix principal :** trier au lieu d'étiqueter. Une personne lit et décide toujours.
+- **Écarté :** la réponse automatique et le modèle de langue payant.
+
+## Côté technique
+
+- **Modèles :** TF-IDF et all-MiniLM-L6-v2 (Hugging Face), exécuté avec ONNX sur un processeur ordinaire.
+- **Reproduire :** DVC refait seulement les étapes qui ont changé.
+- **Servir :** FastAPI, React, Docker.
+- **Surveiller :** Prometheus et Grafana, en local, avec une [alerte quand les messages changent](docs/surveillance.md).
+- **Automatiser :** GitHub Actions pour les tests et la mise en ligne.
+
+Pour l'installer, suivez [Relancer chez soi](docs/relancer.md). Le code de 2023 est gardé dans [`version-2023/`](version-2023).
+
+## Données et licences
+
+Messages du festival SXSW 2011, [jeu de données Kaggle](https://www.kaggle.com/datasets/tanyadayanand/analyzing-sentiments-related-to-various-products), sans licence précisée. La licence [MIT](LICENSE) couvre seulement le code. Projet indépendant, sans lien avec les marques citées.
+
+Réalisé par [Youssoupha Marega](https://www.youssouphamarega.com).

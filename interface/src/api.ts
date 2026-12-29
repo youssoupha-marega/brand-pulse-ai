@@ -41,10 +41,14 @@ export const place = (m: Message, ordre: Ordre) => (ordre === "arrivee" ? m.id :
 export const trouves = (pile: Message[], ordre: Ordre, lus: number) =>
   pile.filter((m) => m.sentiment === 1 && place(m, ordre) < lus).length;
 
-/** Remet les textes lisibles : le fichier d'origine garde des codes HTML. */
+/** Remet les textes lisibles : le fichier d'origine garde des codes HTML et des caractères abîmés. */
 export function propre(texte: string): string {
   const codes: Record<string, string> = { "&quot;": '"', "&amp;": "&", "&lt;": "<", "&gt;": ">", "&#39;": "'" };
-  return texte.replace(/&(quot|amp|lt|gt|#39);/g, (c) => codes[c]);
+  return texte
+    .replace(/&(quot|amp|lt|gt|#39);/g, (c) => codes[c])
+    .replace(/\u0089?Ûª/g, "’")
+    .replace(/\u0089?Û[\u0080-\u00ff_]?/g, " ")
+    .replace(/[\u0080-\u009f]/g, "");
 }
 
 /** Découpe les messages collés : un par ligne, sans les lignes vides. */

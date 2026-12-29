@@ -1,0 +1,102 @@
+schema: '2.0'
+stages:
+  langue:
+    cmd: python -m pulse.langue
+    deps:
+    - path: pulse/langue.py
+      hash: md5
+      md5: 4dcdf7ca63e77df0c47bb73a848cfb43
+      size: 2520
+    outs:
+    - path: modeles/minilm
+      hash: md5
+      md5: eb9464c351ec91a5f7891324ac7db805.dir
+      size: 91099695
+      nfiles: 6
+  reglage:
+    cmd: python -m pulse.evaluer reglage
+    deps:
+    - path: donnees/Train.csv
+      hash: md5
+      md5: 687036e14ec9b01a1064e5d0c85047a7
+      size: 740745
+    - path: modeles/minilm
+      hash: md5
+      md5: eb9464c351ec91a5f7891324ac7db805.dir
+      size: 91099695
+      nfiles: 6
+    - path: pulse/donnees.py
+      hash: md5
+      md5: e332f94bf1fc9979265f5a540f38ccf3
+      size: 916
+    - path: pulse/evaluer.py
+      hash: md5
+      md5: 592a28c900a6564523c2624d4d7a6fbc
+      size: 5717
+    - path: pulse/langue.py
+      hash: md5
+      md5: 4dcdf7ca63e77df0c47bb73a848cfb43
+      size: 2520
+    outs:
+    - path: resultats/reglage.json
+      hash: md5
+      md5: 1d6a48c73e994f756fb9b8bc2653362d
+      size: 342
+  test:
+    cmd: python -m pulse.evaluer test
+    deps:
+    - path: donnees/Train.csv
+      hash: md5
+      md5: 687036e14ec9b01a1064e5d0c85047a7
+      size: 740745
+    - path: modeles/minilm
+      hash: md5
+      md5: eb9464c351ec91a5f7891324ac7db805.dir
+      size: 91099695
+      nfiles: 6
+    - path: pulse/donnees.py
+      hash: md5
+      md5: e332f94bf1fc9979265f5a540f38ccf3
+      size: 916
+    - path: pulse/evaluer.py
+      hash: md5
+      md5: 592a28c900a6564523c2624d4d7a6fbc
+      size: 5717
+    - path: resultats/reglage.json
+      hash: md5
+      md5: 1d6a48c73e994f756fb9b8bc2653362d
+      size: 342
+    outs:
+    - path: resultats/test.json
+      hash: md5
+      md5: d45c43b6b625136e8d583e7695dc79ee
+      size: 2368
+  modele:
+    cmd: python -m pulse.entrainer
+    deps:
+    - path: donnees/Train.csv
+      hash: md5
+      md5: 687036e14ec9b01a1064e5d0c85047a7
+      size: 740745
+    - path: modeles/minilm
+      hash: md5
+      md5: eb9464c351ec91a5f7891324ac7db805.dir
+      size: 91099695
+      nfiles: 6
+    - path: pulse/entrainer.py
+      hash: md5
+      md5: 2df111a0dfbf45001fad6f2a8e098f54
+      size: 1820
+    - path: pulse/evaluer.py
+      hash: md5
+      md5: 592a28c900a6564523c2624d4d7a6fbc
+      size: 5717
+    - path: resultats/reglage.json
+      hash: md5
+      md5: 1d6a48c73e994f756fb9b8bc2653362d
+      size: 342
+    outs:
+    - path: modeles/service.joblib
+      hash: md5
+      md5: f506906cbcc64879dc85af4e9950429d
+      size: 801045

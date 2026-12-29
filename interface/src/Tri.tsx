@@ -3,7 +3,7 @@ import { entier, place, propre, trouves, useApi, type Message, type Ordre } from
 import { Mots } from "./Mots";
 import { Mur } from "./Mur";
 
-const ORDRES: [Ordre, string][] = [["arrivee", "Ordre d'arrivée"], ["2023", "Mon modèle de 2023"], ["nouveau", "Nouveau modèle"]];
+const ORDRES: [Ordre, string][] = [["arrivee", "Ordre d'arrivée"], ["2023", "Recette de 2023"], ["nouveau", "Nouveau modèle"]];
 const ETIQUETTES = { 1: "Mécontent", 2: "Content", 3: "Neutre" } as const;
 
 export function Tri() {

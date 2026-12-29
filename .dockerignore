@@ -1,0 +1,9 @@
+.git
+.venv
+.dvc
+**/node_modules
+**/dist
+site
+modeles
+tests
+version-2023

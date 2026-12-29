@@ -1,0 +1,12 @@
+groups:
+  - name: pulse
+    rules:
+      - alert: MessagesInhabituels
+        # Le modèle ne connaît pas un mot sur trois : autre langue, autre sujet, ou autre époque.
+        expr: rate(pulse_mots_inconnus_sum[2m]) / rate(pulse_mots_inconnus_count[2m]) > 0.33
+        for: 30s
+        annotations: {summary: "Ces messages ne ressemblent pas à ceux de l'apprentissage."}
+      - alert: SiteLent
+        expr: histogram_quantile(0.95, sum by (le) (rate(pulse_duree_secondes_bucket{route="/api/trier"}[2m]))) > 1
+        for: 1m
+        annotations: {summary: "Une demande de tri sur vingt prend plus d'une seconde."}

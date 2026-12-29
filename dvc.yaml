@@ -1,0 +1,20 @@
+# Refait seulement ce qui a changé : dvc repro
+stages:
+  langue:
+    cmd: python -m pulse.langue
+    deps: [pulse/langue.py]
+    outs: [modeles/minilm]
+  reglage:
+    cmd: python -m pulse.evaluer reglage
+    deps: [donnees/Train.csv, modeles/minilm, pulse/donnees.py, pulse/evaluer.py, pulse/langue.py]
+    metrics:
+      - resultats/reglage.json: {cache: false}
+  test:
+    cmd: python -m pulse.evaluer test
+    deps: [donnees/Train.csv, modeles/minilm, pulse/donnees.py, pulse/evaluer.py, resultats/reglage.json]
+    metrics:
+      - resultats/test.json: {cache: false}
+  modele:
+    cmd: python -m pulse.entrainer
+    deps: [donnees/Train.csv, modeles/minilm, pulse/entrainer.py, pulse/evaluer.py, resultats/reglage.json]
+    outs: [modeles/service.joblib]
