@@ -4,7 +4,7 @@ import { entier, pourcent, propre, useApi, type Evaluation, type Message } from 
 function Courbes({ e }: { e: Evaluation }) {
   const [vu, setVu] = useState(10);
   const { courbes, choix } = e.test;
-  const [L, H, g, b] = [720, 400, 54, 46];
+  const [L, H, g, b] = [720, 410, 82, 56];
   const x = (v: number) => g + (v / 100) * (L - g - 14);
   const y = (v: number) => 12 + (1 - v) * (H - b - 12);
   const trace = (c: number[]) => c.map((v, i) => `${i ? "L" : "M"}${x(i)} ${y(v)}`).join("");
