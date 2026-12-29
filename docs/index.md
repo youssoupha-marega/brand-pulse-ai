@@ -4,6 +4,14 @@
 
 [Ouvrir le site](/){ .md-button .md-button--primary } [Essayer l'API](/api/docs){ .md-button }
 
+## La démo en 45 secondes
+
+<video controls playsinline preload="metadata" poster="images/video-debut.png" width="270">
+  <source src="videos/demo.mp4" type="video/mp4">
+</video>
+
+Vidéo sans son, avec les vrais écrans du site.
+
 ## Le projet en une minute
 
 1. Une équipe reçoit plus de messages qu'elle ne peut en lire.

@@ -8,6 +8,12 @@
 
 La première ouverture peut prendre quelques secondes : le petit serveur se réveille.
 
+## La démo en 45 secondes
+
+<a href="https://brand-pulse-ai-3e53353602cd.herokuapp.com/guide/videos/demo.mp4"><img src="docs/images/video.png" width="270" alt="Voir la vidéo : 32 mécontents trouvés sur 69 avec le nouveau modèle"></a>
+
+Vidéo sans son, avec les vrais écrans du site.
+
 ## Le résultat
 
 | En lisant 10 % des messages | Mécontents trouvés |
