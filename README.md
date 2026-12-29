@@ -2,9 +2,11 @@
 
 **Trouvez les clients mécontents sans tout lire.** Une équipe reçoit 1 228 messages et a le temps d'en lire 123. L'outil met les plus mécontents en haut de la pile et surligne les mots qui comptent.
 
-[Documentation](docs/index.md) · [Méthode](docs/methode.md) · [Résultats](docs/resultats.md) · [API](docs/api.md) · [Le lancer chez soi](docs/relancer.md)
+**[Ouvrir le site](https://brand-pulse-ai-3e53353602cd.herokuapp.com/)** · [Documentation](https://brand-pulse-ai-3e53353602cd.herokuapp.com/guide/) · [Essayer l'API](https://brand-pulse-ai-3e53353602cd.herokuapp.com/api/docs)
 
-![La pile triée : les messages mécontents remontent en haut](docs/images/pile.png)
+[![La pile triée : les messages mécontents remontent en haut](docs/images/pile.png)](https://brand-pulse-ai-3e53353602cd.herokuapp.com/)
+
+La première ouverture peut prendre quelques secondes : le petit serveur se réveille.
 
 ## Le résultat
 
@@ -30,7 +32,7 @@
 - **Reproduire :** DVC refait seulement les étapes qui ont changé.
 - **Servir :** FastAPI, React, Docker.
 - **Surveiller :** Prometheus et Grafana, en local, avec une [alerte quand les messages changent](docs/surveillance.md).
-- **Automatiser :** GitHub Actions teste le code, l'image Docker et l'alerte de surveillance.
+- **Automatiser :** GitHub Actions teste le code, l'image Docker et l'alerte de surveillance, puis met le site en ligne.
 
 ![Le tableau Grafana : la part de mots jamais vus dépasse le seuil et l'alerte s'allume](docs/images/grafana.png)
 
