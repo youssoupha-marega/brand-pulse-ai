@@ -13,7 +13,7 @@ from sklearn.pipeline import make_pipeline, make_union
 from sklearn.svm import SVC
 
 from pulse.donnees import RACINE, lire
-from pulse.langue import Langue
+from pulse.langue import vecteurs_des_messages
 
 BUDGET = 0.10
 ALPHAS = [3.0, 1.0, 0.3, 0.1, 0.03]
@@ -122,14 +122,14 @@ def test(d, textes, vecteurs, y, appr, vus) -> dict:
 if __name__ == "__main__":
     d = lire()
     textes, y = d["texte"].to_numpy(object), d["negatif"].to_numpy()
-    au_test = d["test"].to_numpy()
+    au_test, groupes = d["test"].to_numpy(), d["groupe"].to_numpy()
+    vecteurs = vecteurs_des_messages(list(textes))
     if sys.argv[1] == "reglage":
         # Les messages du test ne passent jamais dans cette étape.
-        textes, y, groupes = textes[~au_test], y[~au_test], d["groupe"].to_numpy()[~au_test]
-        r = reglage(textes, Langue().vecteurs(list(textes)), y, groupes)
-        r["messages"], r["negatifs"] = len(y), int(y.sum())
+        appr = ~au_test
+        r = reglage(textes[appr], vecteurs[appr], y[appr], groupes[appr])
+        r["messages"], r["negatifs"] = int(appr.sum()), int(y[appr].sum())
     else:
-        vecteurs = Langue().vecteurs(list(textes))
         r = test(d, textes, vecteurs, y, np.flatnonzero(~au_test), np.flatnonzero(au_test))
     texte = json.dumps(r, ensure_ascii=False, indent=1) + "\n"
     chemin = RACINE / "resultats" / f"{sys.argv[1]}.json"

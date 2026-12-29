@@ -36,3 +36,7 @@ Réglages choisis par validation croisée à 5 parties, sur l'apprentissage seul
 ## Ce qu'on n'a pas le droit de dire
 
 Que le résultat vaut pour des messages d'aujourd'hui, en français, ou d'une autre entreprise. Que l'outil comprend l'ironie. Un temps gagné qui n'a pas été mesuré.
+
+## Modifications
+
+- **29 décembre 2026, après l'ouverture du test :** un contrôle a montré que le site et le test ne donnaient pas le même chiffre. Le modèle de langue compressé changeait un peu ses résultats selon les messages traités en même temps. Il est remplacé par la version non compressée du même modèle, qui n'a pas ce défaut. Le réglage refait donne les mêmes choix. Le premier résultat reste publié dans `resultats/test_premiere_ouverture.json`.
