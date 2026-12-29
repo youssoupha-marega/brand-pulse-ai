@@ -2,9 +2,9 @@
 
 **Trouvez les clients mécontents sans tout lire.** Une équipe reçoit 1 228 messages et a le temps d'en lire 123. L'outil met les plus mécontents en haut de la pile et surligne les mots qui comptent.
 
-**[Ouvrir le site](@@SITE@@)** · [Documentation](@@SITE@@guide/) · [Essayer l'API](@@SITE@@api/docs)
+[Documentation](docs/index.md) · [Méthode](docs/methode.md) · [Résultats](docs/resultats.md) · [API](docs/api.md) · [Le lancer chez soi](docs/relancer.md)
 
-[![La pile triée : les messages mécontents remontent en haut](docs/images/pile.png)](@@SITE@@)
+![La pile triée : les messages mécontents remontent en haut](docs/images/pile.png)
 
 La première ouverture peut prendre quelques secondes : le petit serveur se réveille.
 

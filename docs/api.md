@@ -17,7 +17,7 @@ Gratuite, sans clé. [Page d'essai](/api/docs)
 import httpx
 
 messages = ["Thank you, great service!", "The app crashed again."]
-r = httpx.post("@@SITE@@api/trier", json={"messages": messages}, timeout=60)
+r = httpx.post("http://localhost:8000/api/trier", json={"messages": messages}, timeout=60)
 for m in r.json():
     print(f"{m['note']:.0%}  {m['texte']}")
 ```
