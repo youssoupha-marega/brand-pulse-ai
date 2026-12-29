@@ -17,7 +17,11 @@ Gratuite, sans clé. [Page d'essai](/api/docs)
 import httpx
 
 messages = ["Thank you, great service!", "The app crashed again."]
-r = httpx.post("https://brand-pulse-ai-3e53353602cd.herokuapp.com/api/trier", json={"messages": messages}, timeout=60)
+r = httpx.post(
+    "https://brand-pulse-ai-3e53353602cd.herokuapp.com/api/trier",
+    json={"messages": messages},
+    timeout=60,
+)
 for m in r.json():
     print(f"{m['note']:.0%}  {m['texte']}")
 ```
