@@ -13,6 +13,7 @@ from prometheus_client import CONTENT_TYPE_LATEST, Counter, Histogram, generate_
 from pydantic import BaseModel, Field, StringConstraints
 
 from pulse.donnees import RACINE
+from pulse.protection import proteger
 from pulse.trieur import Trieur
 
 Texte = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
@@ -78,6 +79,7 @@ app = FastAPI(
     lifespan=demarrer,
 )
 app.add_middleware(GZipMiddleware, minimum_size=1000)
+proteger(app)
 
 
 @app.middleware("http")
