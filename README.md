@@ -2,9 +2,9 @@
 
 **Trouvez les clients mécontents sans tout lire.** Une équipe reçoit 1 228 messages et a le temps d'en lire 123. L'outil met les plus mécontents en haut de la pile et surligne les mots qui comptent.
 
-**[Ouvrir le site](https://brand-pulse-ai-3e53353602cd.herokuapp.com/)** · [Documentation](https://brand-pulse-ai-3e53353602cd.herokuapp.com/guide/) · [Essayer l'API](https://brand-pulse-ai-3e53353602cd.herokuapp.com/api/docs)
+**[Ouvrir le site](https://brand-pulse.youssouphamarega.com/)** · [Documentation](https://brand-pulse.youssouphamarega.com/guide/) · [Essayer l'API](https://brand-pulse.youssouphamarega.com/api/docs)
 
-[![La pile triée : les messages mécontents remontent en haut](docs/images/pile.png)](https://brand-pulse-ai-3e53353602cd.herokuapp.com/)
+[![La pile triée : les messages mécontents remontent en haut](docs/images/pile.png)](https://brand-pulse.youssouphamarega.com/)
 
 La première ouverture peut prendre quelques secondes : le petit serveur se réveille.
 
@@ -16,7 +16,7 @@ La première ouverture peut prendre quelques secondes : le petit serveur se rév
 
 ## La démo en 45 secondes
 
-<a href="https://brand-pulse-ai-3e53353602cd.herokuapp.com/guide/videos/demo.mp4"><img src="docs/images/video.png" width="270" alt="Voir la vidéo : 32 mécontents trouvés sur 69 avec le nouveau modèle"></a>
+<a href="https://brand-pulse.youssouphamarega.com/guide/videos/demo.mp4"><img src="docs/images/video.png" width="270" alt="Voir la vidéo : 32 mécontents trouvés sur 69 avec le nouveau modèle"></a>
 
 Vidéo sans son, avec les vrais écrans du site.
 

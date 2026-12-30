@@ -18,7 +18,7 @@ import httpx
 
 messages = ["Thank you, great service!", "The app crashed again."]
 r = httpx.post(
-    "https://brand-pulse-ai-3e53353602cd.herokuapp.com/api/trier",
+    "https://brand-pulse.youssouphamarega.com/api/trier",
     json={"messages": messages},
     timeout=60,
 )
